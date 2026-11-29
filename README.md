@@ -23,3 +23,19 @@ This is a static site. It can be deployed to a static host with the repository r
 3. Provider adapters for transport, stays, activities, weather and FX.
 4. Optional sync and collaborative group trips.
 5. Monitoring, privacy review, accessibility and automated tests.
+
+
+## Travel intelligence API
+
+The FastAPI service in `api/main.py` provides:
+- `GET /health` — runtime and model configuration status.
+- `POST /api/assistant` — conversational trip planning.
+- `POST /api/plan` — structured budget-led planning fallback.
+
+The service works without a model key using a transparent rules-based travel planner. To enable generative responses, set `GROQ_API_KEY` as a secret environment variable on the API service. Never commit provider keys. Free-tier inference is rate-limited and is not an unlimited production guarantee. If the model is unavailable, the API falls back to the rules-based planner.
+
+### Render API configuration
+- Runtime: Python 3.12
+- Build: `pip install -r api/requirements.txt`
+- Start: `uvicorn api.main:app --host 0.0.0.0 --port $PORT`
+- Health check: `/health`
