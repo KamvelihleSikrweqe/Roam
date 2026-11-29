@@ -1,0 +1,52 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "roam-travel",
+  "version": "0.1.0",
+  "description": "Budget-first travel planning and destination discovery.",
+  "author": {
+    "name": "ROAM",
+    "url": "https://roam-n95l.onrender.com"
+  },
+  "homepage": "https://roam-n95l.onrender.com",
+  "repository": "https://github.com/KamvelihleSikrweqe/Roam",
+  "keywords": [
+    "travel",
+    "trip planning",
+    "budget travel",
+    "itinerary",
+    "destinations"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "ROAM",
+        "shortDescription": "Plan trips around your budget",
+        "longDescription": "ROAM helps travellers turn a trip idea into a budget-aware draft plan. Ask for destination ideas, an indicative budget breakdown, or a day-by-day itinerary. Current built-in estimates are illustrative planning estimates, not live fares, accommodation quotes, availability or bookings. Verify all travel details and supplier prices before committing.",
+        "developerName": "ROAM",
+        "category": "Travel",
+        "capabilities": [
+          "Plan budget-aware trips",
+          "Explore destination ideas",
+          "Break down a trip budget"
+        ],
+        "websiteURL": "https://roam-n95l.onrender.com/",
+        "supportURL": "https://roam-n95l.onrender.com/support.html",
+        "privacyPolicyURL": "https://roam-n95l.onrender.com/privacy.html",
+        "termsOfServiceURL": "https://roam-n95l.onrender.com/terms.html",
+        "defaultPrompt": [
+          "Plan a 4-day trip from Johannesburg under R8,000.",
+          "Suggest affordable nature escapes from Johannesburg.",
+          "Break down my R12,000 holiday budget for two people."
+        ],
+        "brandColor": "#456D2D"
+      },
+      "review": {
+        "commerce": false,
+        "commerce_description": "ROAM does not currently accept payments or make bookings. Future outbound partner links, if introduced, will be clearly disclosed."
+      },
+      "publication": {
+        "release_notes": "Initial ROAM travel-planning MCP integration with destination ideas, indicative budget breakdowns and draft itineraries."
+      }
+    }
+  }
+}
