@@ -164,7 +164,7 @@ def call_groq(req: AssistantRequest) -> Optional[str]:
 
 @app.get("/")
 def root():
-    return {"service":"ROAM Travel Intelligence API","status":"ok","version":"0.2.0"}
+    return {"service":"ROAM Travel Intelligence API","status":"ok","version":"0.3.1","mcp_endpoint":"/mcp"}
 
 @app.get("/health")
 def health():
@@ -189,4 +189,4 @@ _mcp_transport_security = TransportSecuritySettings(
     allowed_hosts=["roam-api-62d3.onrender.com", "roam-api-62d3.onrender.com:*"],
     allowed_origins=[],
 )
-app.mount("/", roam_mcp.streamable_http_app(json_response=True, transport_security=_mcp_transport_security))
+app.mount("/mcp", roam_mcp.streamable_http_app(streamable_http_path="/", json_response=True, transport_security=_mcp_transport_security))
