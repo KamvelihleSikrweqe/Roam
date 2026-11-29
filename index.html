@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10251f"><meta name="description" content="ROAM — The world, within reach. Plan trips that fit your budget.">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg" type="image/svg+xml">
+<title>ROAM — The world, within reach</title>
+<style>
+:root{--ink:#10251f;--muted:#68766f;--paper:#f6f7f2;--green:#b9f36b;--line:#e3e8df;--white:#fff}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.45 Inter,ui-sans-serif,system-ui,-apple-system,sans-serif}button,input,select{font:inherit}button{cursor:pointer}.shell{max-width:720px;margin:auto;min-height:100vh;padding:0 20px 40px}.top{height:72px;display:flex;align-items:center;justify-content:space-between}.brand{font-weight:900;letter-spacing:.16em;font-size:20px}.brand span{color:#6b963d}.pill{border:1px solid var(--line);border-radius:30px;padding:8px 13px;font-size:12px;color:var(--muted);background:white}.hero{padding:34px 0 28px}.eyebrow{font-size:11px;font-weight:800;letter-spacing:.18em;color:#66804d;text-transform:uppercase}.hero h1{font-size:clamp(38px,9vw,62px);line-height:.99;letter-spacing:-.055em;margin:14px 0}.hero h1 em{font-style:normal;color:#729c45}.hero p{color:var(--muted);max-width:430px;margin:0;font-size:16px}.panel{background:white;border:1px solid var(--line);border-radius:24px;padding:22px;box-shadow:0 12px 40px #1b35200b}.panel h2{font-size:20px;letter-spacing:-.03em;margin:0 0 5px}.sub{font-size:13px;color:var(--muted);margin:0 0 20px}.field{display:block;margin:14px 0}.field label{display:block;font-size:12px;font-weight:750;margin:0 0 7px}.field input,.field select{width:100%;padding:14px 13px;border:1px solid var(--line);border-radius:13px;background:#fbfcf9;color:var(--ink);outline:none}.field input:focus,.field select:focus{border-color:#8ab65a;box-shadow:0 0 0 3px #b9f36b40}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.primary{width:100%;border:0;border-radius:14px;background:var(--ink);color:white;font-weight:800;padding:16px;margin-top:8px}.primary:active{transform:scale(.99)}.result{display:none;margin-top:18px}.result.show{display:block}.result-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.result-head strong{font-size:18px}.dest{border:1px solid var(--line);border-radius:16px;padding:15px;margin:10px 0;background:#fcfdfb}.dest-top{display:flex;justify-content:space-between;gap:8px}.dest h3{margin:0;font-size:16px}.dest small{color:var(--muted)}.cost{font-weight:850;white-space:nowrap}.reason{font-size:13px;color:var(--muted);margin:8px 0}.tag{font-size:10px;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:#547d2f;background:#eef8e3;padding:5px 8px;border-radius:20px;display:inline-block}.note{font-size:11px;color:var(--muted);margin-top:12px}.features{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:22px 0}.feature{padding:15px;border:1px solid var(--line);border-radius:16px;background:#ffffffa8}.feature b{display:block;font-size:13px;margin-bottom:4px}.feature span{font-size:12px;color:var(--muted)}footer{padding:25px 0 12px;color:var(--muted);font-size:11px;text-align:center}.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:white;padding:11px 16px;border-radius:30px;font-size:13px;display:none}
+@media(min-width:650px){.hero{padding-top:56px}.panel{padding:28px}.shell{padding-left:28px;padding-right:28px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="top"><div class="brand">RO<span>A</span>M</div><div class="pill">✦ Your travel companion</div></header>
+<section class="hero"><div class="eyebrow">Less planning. More living.</div><h1>The world,<br><em>within reach.</em></h1><p>Tell us what you can spend. We’ll help you discover where you could go — without the planning headache.</p></section>
+<section class="panel" aria-label="Trip finder">
+<h2>Where could you go?</h2><p class="sub">Start with your budget. No account needed.</p>
+<form id="trip-form">
+<div class="field"><label for="origin">Where are you travelling from?</label><input id="origin" name="origin" placeholder="e.g. Johannesburg" value="Johannesburg" required></div>
+<div class="two">
+<div class="field"><label for="budget">Total budget (ZAR)</label><input id="budget" name="budget" type="number" min="500" step="100" placeholder="5000" value="8000" required></div>
+<div class="field"><label for="days">Trip length</label><select id="days" name="days"><option value="2">Weekend · 2 days</option><option value="3" selected>3 days</option><option value="5">5 days</option><option value="7">1 week</option><option value="10">10 days</option></select></div>
+</div>
+<div class="field"><label for="style">What kind of trip sounds good?</label><select id="style" name="style"><option value="any">Surprise me</option><option value="nature">Nature & outdoors</option><option value="culture">Culture & food</option><option value="beach">Beach & relaxation</option><option value="city">City break</option></select></div>
+<button class="primary" type="submit">Find my possibilities <span aria-hidden="true">↗</span></button>
+</form>
+<div id="results" class="result" aria-live="polite"><div class="result-head"><strong>Your first ideas</strong><span class="tag">Budget-led</span></div><div id="destinations"></div><p class="note">These are early planning estimates, not live quotes or confirmed availability. Transport and accommodation prices vary by date. ROAM will add verified provider comparisons as integrations are connected.</p></div>
+</section>
+<section class="features"><div class="feature"><b>✦ Budget-first</b><span>See the real trip cost, not just the flight price.</span></div><div class="feature"><b>⌖ Discover more</b><span>Find places you might never have considered.</span></div><div class="feature"><b>♡ Your pace</b><span>Trips shaped around what you enjoy.</span></div><div class="feature"><b>↗ No account needed</b><span>Explore first. Save your plans on this device.</span></div></section>
+<footer>ROAM · The world, within reach.<br>Early access · Estimates are illustrative, not bookable offers.</footer>
+</main><div id="toast" class="toast" role="status"></div>
+<script>
+const ideas=[
+{name:"Clarens",kind:"nature",cost:4300,why:"Mountain views, art galleries and easygoing cafés in the foothills of the Maluti Mountains.",split:"Stay R1,500 · Getting there R1,800 · Food & experiences R1,000"},
+{name:"Maputo",kind:"beach",cost:6900,why:"A lively coastal city with seafood, architecture and a different rhythm just across the border.",split:"Stay R2,100 · Getting there R2,600 · Food & experiences R2,200"},
+{name:"Durban",kind:"beach",cost:5100,why:"Warm beaches, street-food culture and a relaxed seaside break.",split:"Stay R1,700 · Getting there R1,800 · Food & experiences R1,600"},
+{name:"Magoebaskloof",kind:"nature",cost:3900,why:"Forest walks, waterfalls and quiet mountain cabins.",split:"Stay R1,500 · Getting there R1,400 · Food & experiences R1,000"},
+{name:"Gqeberha",kind:"beach",cost:6200,why:"Coastal scenery, wildlife experiences and a slower seaside escape.",split:"Stay R2,000 · Getting there R2,500 · Food & experiences R1,700"},
+{name:"Cape Town",kind:"city",cost:7900,why:"A big-city escape with mountain trails, neighbourhood food and ocean views.",split:"Stay R2,700 · Getting there R3,000 · Food & experiences R2,200"},
+{name:"Parys",kind:"culture",cost:2900,why:"A quick riverside escape with antique shops, cafés and outdoor activities.",split:"Stay R1,000 · Getting there R900 · Food & experiences R1,000"}
+];
+document.getElementById('trip-form').addEventListener('submit',e=>{
+e.preventDefault();const budget=Number(document.getElementById('budget').value),days=Number(document.getElementById('days').value),style=document.getElementById('style').value;
+if(!budget||budget<500){toast('Enter a budget of at least R500.');return}
+const scale=days/3;let matches=ideas.filter(x=>(style==='any'||x.kind===style)&&x.cost*scale<=budget);
+if(!matches.length)matches=ideas.filter(x=>x.cost*scale<=budget);
+matches.sort((a,b)=>a.cost-b.cost);const out=document.getElementById('destinations');out.innerHTML='';
+if(!matches.length){out.innerHTML='<div class="dest"><h3>Let’s rethink the trip</h3><p class="reason">That budget may be tight for the selected trip length from '+escapeHtml(document.getElementById('origin').value)+'. Try fewer days, travelling off-peak, or a closer destination.</p></div>'}
+else matches.slice(0,4).forEach(x=>{const total=Math.round(x.cost*scale/100)*100;const el=document.createElement('article');el.className='dest';el.innerHTML='<div class="dest-top"><div><h3>'+x.name+'</h3><small>'+days+' days · illustrative estimate</small></div><div class="cost">± R'+total.toLocaleString('en-ZA')+'</div></div><p class="reason">'+x.why+'</p><small>'+x.split+'</small>';out.appendChild(el)});
+document.getElementById('results').classList.add('show');document.getElementById('results').scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(s){const t=document.getElementById('toast');t.textContent=s;t.style.display='block';setTimeout(()=>t.style.display='none',2400)}
+if('serviceWorker' in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('/sw.js').catch(()=>{}));
+</script></body></html>
