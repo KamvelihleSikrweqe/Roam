@@ -1,11 +1,68 @@
 from __future__ import annotations
+import contextlib
 import json, os, re, urllib.request, urllib.error
 from typing import Optional
 from fastapi import FastAPI
+from mcp.server.mcpserver import MCPServer
+from mcp.server.transport_security import TransportSecuritySettings
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
-app = FastAPI(title="ROAM Travel Intelligence API", version="0.2.0")
+roam_mcp = MCPServer(
+    "ROAM Travel Assistant",
+    instructions=(
+        "ROAM is a budget-first travel planning assistant. Use its tools for transparent trip estimates and destination ideas. "
+        "All built-in costs are indicative planning estimates, not live fares, accommodation quotes, availability, or bookings. "
+        "Use your own conversational reasoning to clarify needs, compare trade-offs, and explain uncertainty."
+    ),
+)
+
+@roam_mcp.tool()
+def roam_plan_trip(
+    request: str,
+    origin: str = "Johannesburg",
+    budget: Optional[float] = None,
+    currency: str = "ZAR",
+    days: Optional[int] = None,
+    travellers: int = 1,
+    interests: Optional[list[str]] = None,
+) -> dict:
+    """Create a budget-aware draft trip plan with an indicative cost breakdown and itinerary."""
+    req = AssistantRequest(
+        message=request, origin=origin, budget=budget, currency=currency,
+        days=days, travellers=max(1, travellers), interests=interests or [],
+    )
+    return local_answer(req)
+
+@roam_mcp.tool()
+def roam_destination_ideas(origin: str = "Johannesburg", budget: Optional[float] = None, days: int = 3, travellers: int = 1, category: Optional[str] = None) -> dict:
+    """Find starter destination ideas, optionally filtered by indicative budget and category."""
+    days = max(1, min(days, 30))
+    travellers = max(1, min(travellers, 20))
+    ideas = []
+    for item in DESTINATIONS:
+        if category and category.lower() not in item["type"].lower():
+            continue
+        estimate = round(item["base"] * days / 3 * travellers * (0.82 if origin.lower() in ["johannesburg", "joburg", "jhb"] else 1.0))
+        if budget is None or estimate <= budget * 1.08:
+            ideas.append({"destination": item["name"], "category": item["type"], "indicative_total_zar": estimate, "why_go": item["why"]})
+    ideas.sort(key=lambda x: x["indicative_total_zar"])
+    return {"origin": origin, "days": days, "travellers": travellers, "ideas": ideas[:10], "estimate_only": True, "disclaimer": "Starter-dataset estimates only; no live transport fares, accommodation prices, availability or booking inventory are connected."}
+
+@roam_mcp.tool()
+def roam_budget_breakdown(total_budget: float, days: int, travellers: int = 1, currency: str = "ZAR") -> dict:
+    """Split a total trip budget into planning allowances; this is a guide, not supplier pricing."""
+    if total_budget <= 0 or days < 1 or travellers < 1:
+        return {"error": "Budget, days and travellers must all be positive."}
+    shares = {"accommodation": 0.38, "transport": 0.32, "food": 0.20, "activities": 0.10}
+    return {"currency": currency, "total_budget": round(total_budget, 2), "days": days, "travellers": travellers, "per_person_per_day": round(total_budget / days / travellers, 2), "allocations": {k: round(total_budget * v, 2) for k, v in shares.items()}, "shares": shares, "disclaimer": "Planning allocation only. Actual costs depend on dates, route, accommodation and choices."}
+
+@contextlib.asynccontextmanager
+async def lifespan(app):
+    async with roam_mcp.session_manager.run():
+        yield
+
+app = FastAPI(title="ROAM Travel Intelligence API", version="0.3.0", lifespan=lifespan)
 app.add_middleware(CORSMiddleware, allow_origins=["*"], allow_credentials=False, allow_methods=["*"], allow_headers=["*"])
 
 class AssistantRequest(BaseModel):
@@ -123,3 +180,13 @@ def assistant(req: AssistantRequest):
 @app.post("/api/plan")
 def plan(req: AssistantRequest):
     return local_answer(req)
+
+
+# Streamable HTTP MCP endpoint for ChatGPT and other MCP-compatible clients.
+# Keep this mount last so existing REST routes retain priority.
+_mcp_transport_security = TransportSecuritySettings(
+    enable_dns_rebinding_protection=True,
+    allowed_hosts=["roam-api-62d3.onrender.com", "roam-api-62d3.onrender.com:*"],
+    allowed_origins=[],
+)
+app.mount("/", roam_mcp.streamable_http_app(json_response=True, transport_security=_mcp_transport_security))
