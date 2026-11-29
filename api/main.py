@@ -5,6 +5,7 @@ from typing import Optional
 from fastapi import FastAPI
 from mcp.server.mcpserver import MCPServer
 from mcp.server.transport_security import TransportSecuritySettings
+from mcp.types import ToolAnnotations
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field
 
@@ -17,7 +18,7 @@ roam_mcp = MCPServer(
     ),
 )
 
-@roam_mcp.tool()
+@roam_mcp.tool(annotations=ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
 def roam_plan_trip(
     request: str,
     origin: str = "Johannesburg",
@@ -34,7 +35,7 @@ def roam_plan_trip(
     )
     return local_answer(req)
 
-@roam_mcp.tool()
+@roam_mcp.tool(annotations=ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
 def roam_destination_ideas(origin: str = "Johannesburg", budget: Optional[float] = None, days: int = 3, travellers: int = 1, category: Optional[str] = None) -> dict:
     """Find starter destination ideas, optionally filtered by indicative budget and category."""
     days = max(1, min(days, 30))
@@ -49,7 +50,7 @@ def roam_destination_ideas(origin: str = "Johannesburg", budget: Optional[float]
     ideas.sort(key=lambda x: x["indicative_total_zar"])
     return {"origin": origin, "days": days, "travellers": travellers, "ideas": ideas[:10], "estimate_only": True, "disclaimer": "Starter-dataset estimates only; no live transport fares, accommodation prices, availability or booking inventory are connected."}
 
-@roam_mcp.tool()
+@roam_mcp.tool(annotations=ToolAnnotations(read_only_hint=True, destructive_hint=False, open_world_hint=False))
 def roam_budget_breakdown(total_budget: float, days: int, travellers: int = 1, currency: str = "ZAR") -> dict:
     """Split a total trip budget into planning allowances; this is a guide, not supplier pricing."""
     if total_budget <= 0 or days < 1 or travellers < 1:
