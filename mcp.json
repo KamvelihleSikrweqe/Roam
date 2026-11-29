@@ -1,0 +1,9 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "roam": {
+      "type": "streamable-http",
+      "url": "https://roam-api-62d3.onrender.com/mcp"
+    }
+  }
+}
